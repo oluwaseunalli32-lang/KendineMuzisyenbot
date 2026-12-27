@@ -2,9 +2,12 @@ services:
   - type: worker
     name: edu-game-telegram-bot
     runtime: python
-    plan: starter          # background workers are paid; "starter" is the entry plan
+    plan: starter
+    numInstances: 1
     buildCommand: pip install -r requirements.txt
     startCommand: python bot.py
     envVars:
       - key: BOT_TOKEN
-        sync: false        # you will paste the real token in the Render dashboard
+        sync: false
+      - key: PYTHON_VERSION
+        value: 3.11.9
